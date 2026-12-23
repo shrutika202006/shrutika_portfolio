@@ -1,0 +1,114 @@
+@import "tailwindcss";
+
+@theme {
+  --color-portfolio-bg: #080D12;
+  --color-portfolio-panel: #0C151C;
+  --color-emerald-glow: #35D69A;
+  --color-sky-glow: #58C6E8;
+  --color-mint-glow: #A4F1D1;
+}
+
+/* Tailwind-powered refinements layered onto the existing portfolio styles. */
+.hero-intro,
+.about-text p {
+  @apply text-pretty leading-relaxed;
+}
+
+.hero h1,
+.section-heading h2,
+.about-grid h2,
+.contact-card h2,
+.project-content h3 {
+  @apply text-balance;
+}
+
+.button {
+  @apply rounded-xl font-semibold transition-all duration-300 ease-out;
+}
+
+.button:focus-visible {
+  @apply outline-none ring-2 ring-sky-glow ring-offset-2 ring-offset-portfolio-bg;
+}
+
+.resume-panel {
+  @apply mt-8 flex flex-col items-center justify-between gap-6 rounded-2xl border border-emerald-glow/20 bg-portfolio-panel/80 p-5 text-left shadow-lg shadow-black/20 sm:flex-row sm:p-6;
+}
+
+.resume-details {
+  @apply flex min-w-0 items-center gap-4 self-start sm:self-auto;
+}
+
+.resume-icon {
+  @apply grid size-14 shrink-0 place-items-center rounded-xl border border-emerald-glow/25 bg-emerald-glow/10 text-emerald-glow transition-all duration-300 ease-out;
+}
+
+.resume-icon svg {
+  @apply size-7;
+}
+
+.resume-details strong,
+.resume-details small {
+  @apply block;
+}
+
+.resume-details strong {
+  @apply font-semibold text-slate-100;
+}
+
+.resume-details small {
+  @apply mt-1 text-sm text-slate-400;
+}
+
+.resume-actions {
+  @apply flex w-full flex-col gap-3 sm:w-auto sm:flex-row;
+}
+
+.resume-button {
+  @apply w-full whitespace-nowrap sm:w-auto;
+}
+
+.resume-button:hover .lucide,
+.resume-button:hover svg {
+  @apply transition-transform duration-300 ease-out;
+  transform: translateY(-2px);
+}
+
+.resume-panel:hover .resume-icon {
+  @apply border-emerald-glow/50 bg-emerald-glow/15;
+}
+
+.nav-links a,
+.social-links a,
+.project-card,
+.skill-group,
+.education-card,
+.credential-card,
+.contact-method {
+  @apply transition-all duration-300 ease-out;
+}
+
+.project-tags span,
+.skill-tags span {
+  @apply rounded-md;
+}
+
+@media (max-width: 800px) {
+  .hero-actions > .button {
+    @apply grow basis-full;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .button,
+  .resume-icon,
+  .resume-button svg,
+  .nav-links a,
+  .social-links a,
+  .project-card,
+  .skill-group,
+  .education-card,
+  .credential-card,
+  .contact-method {
+    @apply transition-none;
+  }
+}
